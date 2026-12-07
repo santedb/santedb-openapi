@@ -131,7 +131,10 @@ namespace SanteDB.Messaging.Metadata.Model.Swagger
                 {
                     this.Responses.Add(200, new SwaggerSchemaElement()
                     {
-                        Type = SwaggerSchemaElementType.@object,
+                        Schema = new SwaggerSchemaDefinition()
+                        {
+                            Type = SwaggerSchemaElementType.@object
+                        },
                         Description = "Operation was completed successfully"
                     });
                 }
@@ -140,11 +143,11 @@ namespace SanteDB.Messaging.Metadata.Model.Swagger
                     // Get the response type name
                     this.Responses.Add(200, new SwaggerSchemaElement()
                     {
-                        Type = SwaggerSchemaElementType.@object,
                         Description = "Operation was completed successfully",
                         Schema = new SwaggerSchemaDefinition()
                         {
                             NetType = behaviorMethod.ReturnType,
+                            Type = SwaggerSchemaElementType.@object,
                             Reference = $"#/definitions/{MetadataComposerUtil.CreateSchemaReference(behaviorMethod.ReturnType)}"
                         }
                     });
